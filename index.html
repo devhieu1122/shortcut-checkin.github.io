@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automatic Check-In / Check-Out Using iPhone Shortcuts</title>
+    <style>
+        :root {
+            --primary-color: #007aff; /* iOS Blue */
+            --bg-color: #f5f5f7;
+            --text-main: #1d1d1f;
+            --text-muted: #86868b;
+            --card-bg: #ffffff;
+            --border-radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 40px 20px;
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .overview {
+            margin-top: 20px;
+            font-size: 1.1rem;
+            color: var(--text-main);
+        }
+
+        section {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            border-bottom: 2px solid var(--bg-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            margin: 25px 0 15px;
+        }
+
+        ol, ul {
+            margin-left: 25px;
+            margin-bottom: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .note {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+
+        .success {
+            background-color: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+
+        .code-snippet {
+            background: var(--bg-color);
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-family: monospace;
+            color: var(--primary-color);
+        }
+
+        /* Image Styling */
+        figure {
+            margin: 25px 0;
+            text-align: center;
+        }
+
+        figure img {
+            max-width: 100%;
+            height: 480px;
+            border-radius: 12px;
+            border: 1px solid #e1e1e1;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        figcaption {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8rem; }
+            section { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <header>
+            <h1>📱 Automatic Check-In / Check-Out</h1>
+            <p class="subtitle">(For iPhone devices using Apple Shortcuts)</p>
+            <p class="overview">This guide helps you automatically check in when you arrive at work and check out when you leave, ensuring you never miss a punch!</p>
+        </header>
+
+        <section id="setup">
+            <h2>1. Setup Shortcut & Access Token</h2>
+            
+            <h3>Step 1: Download the Shortcut</h3>
+            <ol>
+                <li>Open the provided link on your iPhone: <br><a href="https://example.com" class="code-snippet">https://example.com</a></li>
+                <li>Tap <strong>“Get Shortcut”</strong></li>
+                <li>Add it to your Shortcuts library</li>
+            </ol>
+            <figure>
+                <!-- Replace src with your actual screenshot -->
+                <img src="assets/get_shortcut.jpg" alt="Get Shortcut Screen">
+                <figcaption>Adding the shortcut to your iPhone</figcaption>
+            </figure>
+
+            <h3>Step 2: Retrieve Access Token</h3>
+            <ol>
+                <li>Open HCM web your browser</li>
+                <li>Navigate to: <strong>Profile → Access Token</strong></li>
+                <li>Copy the token displayed in the textbox</li>
+            </ol>
+            <div class="note">
+                <strong>⚠️ Note:</strong> The access token is only available on the HCM web version. It cannot be accessed via the mobile version.
+            </div>
+            <figure>
+                <img src="assets/access_token.png" alt="Web Profile Access Token Screen">
+                <figcaption>Finding your Access Token on the web portal</figcaption>
+            </figure>
+
+            <h3>Step 3: Configure the Shortcut</h3>
+            <ol>
+                <li>Open the <strong>Shortcuts</strong> app</li>
+                <li>Go to <strong>Library</strong></li>
+                <li>Find the shortcut named: <strong>“HCM Check-in Automation”</strong></li>
+                <li>Tap the <strong>“…”</strong> icon to enter Edit mode</li>
+                <li>Locate the field labeled <strong>“your_access_token_here”</strong></li>
+                <li>Paste your copied access token into this field</li>
+            </ol>
+            <figure>
+                <img style="height=70%" src="assets/shortcut_access_token.jpg" alt="Pasting Token in Shortcut">
+                <figcaption>Editing the shortcut to paste your token</figcaption>
+            </figure>
+
+            <h3>Step 4: Test the Shortcut</h3>
+            <ol>
+                <li>Tap the <strong>▶ Run</strong> button at the bottom right</li>
+                <li>Allow all permission prompts that appear</li>
+                <li>Verify that the check-in/out logged successfully on your system</li>
+            </ol>
+            <div class="success">
+                <strong>✅ Critical Check:</strong> If this step fails, the automation will not work. Please fix any errors before continuing to the next sections.
+            </div>
+        </section>
+
+        <section id="arrival-automation">
+            <h2>2. Create Automatic Check-In (Arrival)</h2>
+            <ol>
+                <li>Open Shortcuts → go to the <strong>Automation</strong> tab (bottom center)</li>
+                <li>Tap the <strong>“+”</strong> icon → <strong>Create Personal Automation</strong></li>
+                <li>Select <strong>“Arrive”</strong></li>
+                <li>Tap <strong>“Choose”</strong> under Location:
+                    <ul>
+                        <li>Select <em>Current Location</em>, or search for your workplace address</li>
+                        <li>Adjust the geofence area by dragging the map and resizing the radius</li>
+                    </ul>
+                </li>
+                <li>Ensure configure settings are set to:
+                    <ul>
+                        <li>✅ <strong>Any time</strong></li>
+                        <li>✅ <strong>Run Immediately</strong> (very important for hands-free operation)</li>
+                    </ul>
+                </li>
+                <li>Tap <strong>Next</strong></li>
+                <li>Find and Select <strong>“HCM Check-in Automation”</strong> shortcut</li>
+                <li>Tap <strong>Done</strong></li>
+            </ol>
+            <figure>
+                <img src="assets/shortcut_settings.jpg" alt="Arrive Automation Setup">
+                <figcaption>Configuring the "Arrive" automation trigger</figcaption>
+            </figure>
+        </section>
+
+        <section id="leave-automation">
+            <h2>3. Create Automatic Check-Out (Leave)</h2>
+            <ol>
+                <li>Go back to the <strong>Automation</strong> tab</li>
+                <li>Tap the <strong>“+”</strong> icon → <strong>Create Personal Automation</strong></li>
+                <li>Select <strong>“Leave”</strong></li>
+                <li>Repeat the same location steps as check-in:
+                    <ul>
+                        <li>Use the exact same location</li>
+                        <li>Adjust the radius if needed</li>
+                    </ul>
+                </li>
+                <li>Ensure configure settings are set to:
+                    <ul>
+                        <li>✅ <strong>Any time</strong></li>
+                        <li>✅ <strong>Run Immediately</strong></li>
+                    </ul>
+                </li>
+                <li>Tap <strong>Next</strong></li>
+                <li>Find and Select <strong>“HCM Check-in Automation”</strong> shortcut</li>
+                <li>Tap <strong>Done</strong></li>
+            </ol>
+        </section>
+		
+		<!-- Add this right below your Leave Automation section -->
+        <section id="conclusion" style="text-align: center;">
+            <h2>🎉 You're All Set!</h2>
+            <p style="text-align: left;font-size: 1.1rem; margin-bottom: 20px; color: var(--text-main);">
+			Congratulations! Your iPhone will now handle your daily check-ins and check-outs automatically based on your location. Just go about your day and let your phone do the work.
+            </p>
+            
+            <div class="note" style="text-align: left;">
+                <strong>💡 Maintenance Tip:</strong> If the automation ever stops working or HCM system forces a logout, your Access Token may have expired. Simply repeat <strong>Steps 2 & 3</strong> to grab a fresh token and paste it into the shortcut!
+            </div>
+            
+            <div style="margin-top: 30px; font-weight: bold; color: var(--primary-color); font-size: 1.3rem;">
+                Happy Working! 🚀
+            </div>
+        </section>
+
+    </div>
+
+</body>
+</html>
